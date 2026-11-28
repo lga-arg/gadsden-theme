@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.2.11
+
+### Ofertas combinadas
+- En la ficha de un producto que también elegiste como uno de los del combo, el producto aparece una sola vez (antes salía dos: como producto de la página y como bloque).
+
 ## 1.2.10
 
 ### Imágenes de respaldo

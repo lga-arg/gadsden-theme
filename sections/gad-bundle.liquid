@@ -15,11 +15,14 @@
   <div class="page-width">
     {%- render 'gad-heading', caption: s.caption, caption_color: s.caption_color, title: s.heading, size: s.heading_size, accent: s.heading_accent, text: s.text, align: s.heading_align, align_m: s.heading_align_m -%}
     {%- capture rows -%}
+      {%- assign current_id = nil -%}
       {%- if s.include_current and product -%}
+        {%- assign current_id = product.id -%}
         {%- render 'gad-bundle-item', p: product, key: 'current', locked: true -%}
       {%- endif -%}
+      {%- comment -%} En la ficha de un producto que también es del combo, va una sola vez (la del producto de la página). {%- endcomment -%}
       {%- for block in section.blocks -%}
-        {%- if block.settings.product != blank -%}
+        {%- if block.settings.product != blank and block.settings.product.id != current_id -%}
           {%- render 'gad-bundle-item', p: block.settings.product, key: block.id, checked: block.settings.checked, attrs: block.shopify_attributes -%}
         {%- endif -%}
       {%- endfor -%}
