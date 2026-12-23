@@ -65,6 +65,34 @@
     #cmp-{{ section.id }} .cmp__label{font-size:{{ s.own_size }}px}
     #cmp-{{ section.id }} .cmp__label--other{font-size:{{ s.c1_size }}px}
   }
+  {% comment %}
+    Celular: ninguna palabra se corta ni se recorta. `.cmp__mide` es una copia escondida de los textos, con cada columna del
+    ancho de su palabra más larga. Si no entra, flexbox la achica, y en la misma proporción a `.cmp__caja`, que mide media
+    letra: ahí adentro 200cqi es la letra ya achicada. El 1.12 compensa el espacio entre letras, que no se achica. Como para la
+    tabla los cqi son los de `.cmp__caja`, el ancho de la sección le llega por el em. Una palabra de más de 20em (un link) se
+    corta, como siempre.
+  {% endcomment %}
+  #GadCompare-{{ section.id }} .cmp__mide{display:none}
+  @media(max-width:749px){
+    @supports(width:1cqi){
+      #GadCompare-{{ section.id }} .gad-cmp-pad{width:100%}
+      #GadCompare-{{ section.id }} .cmp__ajuste{display:flex;width:calc(100% - {{ n | times: 0.8 | plus: 3.4 }}rem);container-type:inline-size;overflow-wrap:break-word}
+      #GadCompare-{{ section.id }} .cmp__caja{flex:0 1.12 .75rem;margin-right:-.75rem;container-type:inline-size;font-size:calc(100cqi + {{ n | times: 0.8 | plus: 3.4 }}rem)}
+      #GadCompare-{{ section.id }} .cmp__mide{display:flex;height:0;overflow:hidden;visibility:hidden}
+      #GadCompare-{{ section.id }} .cmp__mide>*{width:min-content;min-width:2.8rem;max-width:20em}
+      #GadCompare-{{ section.id }} .cmp__mide b{font-weight:700}
+      #GadCompare-{{ section.id }} .cmp__mide>b{font-size:{{ s.own_size | times: 0.85 }}px}
+      #GadCompare-{{ section.id }} .cmp__mide>b~b{font-size:{{ s.c1_size | times: 0.85 }}px}
+      #cmp-{{ section.id }}{width:1em;table-layout:auto}
+      #cmp-{{ section.id }} th,#cmp-{{ section.id }} td{width:calc(54% / {{ n | plus: 1 }});padding-inline:0;font-size:200cqi}
+      #cmp-{{ section.id }} th{padding-inline:.4rem}
+      #cmp-{{ section.id }} th:first-child,#cmp-{{ section.id }} td:first-child{max-width:calc(20em + 2.4rem);padding-inline:1.2rem}
+      #cmp-{{ section.id }} .cmp__logo{width:0;min-width:min({{ s.own_logo_width_m }}px,100%)}
+      #cmp-{{ section.id }} .cmp__logo--other{min-width:min({{ s.c1_logo_width_m }}px,100%)}
+      #cmp-{{ section.id }} .cmp__label{position:relative;left:-.1rem;width:calc(100% + .2rem);max-width:20em;font-size:calc({{ s.own_size | times: 0.85 | divided_by: 15.0 }}em / var(--font-body-scale,1))}
+      #cmp-{{ section.id }} .cmp__label--other{font-size:calc({{ s.c1_size | times: 0.85 | divided_by: 15.0 }}em / var(--font-body-scale,1))}
+    }
+  }
   #GadCompare-{{ section.id }} .cmp__footer{text-align:center;margin-top:2.4rem}
   #GadCompare-{{ section.id }} .cmp__footer .gad-buttons{justify-content:center}
 </style>
@@ -74,6 +102,8 @@
       {%- render 'gad-heading', caption: s.caption, caption_color: s.caption_color, title: s.heading, size: s.heading_size, accent: s.heading_accent, text: s.text, align: 'center' -%}
     {%- endcapture -%}
     {%- if s.position != 'first' -%}{{ cmp_heading }}{%- endif -%}
+    <div class="cmp__ajuste">
+    <div class="cmp__caja">
     <table id="cmp-{{ section.id }}" class="cmp cmp--{{ s.table_style }}">
       <thead>
         <tr>
@@ -127,6 +157,13 @@
         {%- endfor -%}
       </tbody>
     </table>
+    </div>
+    <div class="cmp__mide">
+      <span><b>{{ s.feature_label | escape }}</b>{% for block in section.blocks %} {{ block.settings.benefit }}{% endfor %}</span>
+      <b>{{ own_label }}</b>
+      {%- for i in (1..n) -%}{%- assign k_label = 'c' | append: i | append: '_label' -%}<b>{{ s[k_label] }}</b>{%- endfor -%}
+    </div>
+    </div>
     {%- if s.position == 'first' -%}<div style="margin-top:2.4rem">{{ cmp_heading }}</div>{%- endif -%}
     {%- if s.button_label != blank or s.atc_label != blank -%}
       <div class="cmp__footer">

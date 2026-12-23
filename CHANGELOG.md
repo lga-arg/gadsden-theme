@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.2.12
+
+### Tabla comparativa
+- En el celular, los títulos de las columnas se leen enteros. Antes, con tres o cuatro columnas o con una tipografía ancha, se cortaban. Ahora el ancho se reparte según los textos y, si hace falta, la letra de la tabla se achica para que entren.
+- No hay ajustes nuevos y en escritorio se ve igual. En navegadores anteriores a Chrome 105 o Safari 16 queda como estaba.
+
 ## 1.2.11
 
 ### Ofertas combinadas
